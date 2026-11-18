@@ -1,39 +1,15 @@
 [
     {
-       "data":"24 OUT",
+       "data":"18 DEZ",
 
-        "local":"Boteco Zé Mané - Especial Axé 90/2000",
-
-        "cidade":"Florianópolis - SC",
-
-        "hora":"20:00",
-   
-        "banner":"show02.png",
-
-        "ingresso":""
-    },
-    {
-    "data":"30 OUT",
-
-        "local":"Shopping Via Catarina - Especial ABBA e Flashbacks",
-
-        "cidade":"Palhoça - SC",
-
-        "hora":"20:00",
-   
-        "banner":"show03.png",
-
-        "ingresso":""
-    },
-    {
-         "data":"2 NOV",
-
-        "local":"Boteco Cascaes - Mercado Público",
+        "local":"Secreto Listening Bar",
 
         "cidade":"Florianópolis - SC",
 
-        "hora":"12:00",
+        "hora":"21:00",
    
-        "banner":"show01.jpg"
-    }  
+        "banner":"show01.jpg",
+
+        "ingresso":"https://www.pensanoevento.com.br/eventos/113448/divas-do-pop-90-e-2000-por-vanessa-solo"
+    }
 ]
