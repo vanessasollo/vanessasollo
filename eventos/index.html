@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanessa Sollo · Contratação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto e elegante, como o press kit
+   IDEA: o press kit virado página única, na ordem fotos, depoimentos, release, vídeos, planos
+   PICTURE: vídeo de apresentação logo no topo
+   COLOUR and TYPE: fundo preto #101115, creme #f3ebe6, nude #d6b09d, terracota #c18e74, ameixa #2d2422; Lora + Manrope
+   LAYOUT: coluna única de seções, galeria rolável, cartões de vídeo e planos, CTA fixo */
+:root{color-scheme:dark;--bg:#101115;--panel:#2d2422;--line:#3a3030;--ink:#f3ebe6;--mute:#bfb0a8;--nude:#d6b09d;--terra:#c18e74}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,46px);margin-bottom:22px}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:64ch}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px);border-top:1px solid var(--line)}
+.lbl{color:var(--nude);font-size:13px;font-weight:700;margin-bottom:10px}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--nude);color:#1a1414;font-weight:700;text-decoration:none}
+.btn:hover{background:#e3c2b1}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:rgba(16,17,21,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top img{width:40px;height:40px}
+.top nav{display:flex;gap:20px;overflow-x:auto;font-size:14px;font-weight:600}
+.top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;padding:10px 0}
+.top nav a:hover{color:var(--ink)}
+
+/* abertura + vídeo */
+.open{padding:clamp(32px,5vw,64px) max(5vw,16px) clamp(44px,6vw,84px)}
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:center;background:#0b0b0b;overflow:hidden;isolation:isolate}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img{object-fit:cover;object-position:right 25%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(0deg,var(--bg),transparent);z-index:-1}
+.hin{width:100%;max-width:1120px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.hin>*{max-width:460px}
+.hero h1{font-size:clamp(56px,7.5vw,104px);line-height:.95}
+.hero .tag{font-family:Lora,serif;font-size:clamp(18px,2vw,22px);margin-top:18px;color:var(--ink)}
+.occ1{color:var(--nude);font-size:15px;font-weight:600;margin:18px 0 28px}
+.hbtn{display:flex;flex-wrap:wrap;gap:12px}
+button.btn{font:700 16px Manrope,sans-serif;cursor:pointer;border:0}
+.btn.ghost{background:rgba(16,17,21,.4);color:var(--ink);border:1px solid rgba(243,235,230,.45)}
+video.pres{display:block;width:min(100%,calc(85svh * 9 / 16),460px);height:auto;aspect-ratio:9/16;margin:0 auto;border-radius:18px;background:transparent;object-fit:cover}
+@media(max-width:760px){
+  .hero{min-height:100svh;align-items:stretch}
+  .hero picture img{object-position:right bottom}
+  .hin{display:flex;flex-direction:column;padding-top:28px;padding-bottom:28px}
+  .hin>*{max-width:58%}
+  .hero h1{font-size:clamp(42px,12vw,58px)}
+  .hero .tag{font-size:17px}
+  .occ1{font-size:13px}
+  .hbtn{margin-top:auto;max-width:100%}
+  .hbtn .btn{flex:1 1 100%}
+}
+/* fotos */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{margin:0;flex:0 0 clamp(240px,30vw,340px);scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.gal figure.w{flex-basis:clamp(300px,46vw,540px)}
+.gal figure.w img{aspect-ratio:5/4}
+.galnav{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.galnav button:hover{border-color:var(--nude)}
+.credit{font-size:13px;color:var(--mute);margin-top:8px}
+
+/* depoimentos */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.q{background:var(--panel);border-radius:14px;padding:24px;margin:0}
+.q p{font-family:Lora,serif;font-style:italic;font-size:18px}
+.q cite{font-style:normal;font-size:14px;color:var(--nude);font-weight:700}
+
+/* release */
+.rel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.facts{display:grid;gap:0;margin-top:8px}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.facts b{font-family:Lora,serif;font-weight:400;font-size:24px;color:var(--nude);line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+.shows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.show{border-top:1px solid var(--nude);padding-top:16px}
+.show h3{margin-bottom:8px}
+.show p{color:#ddd0c8;font-size:15.5px;margin:0}
+.stages{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.stages li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.stages em{font-style:normal;color:var(--nude);font-size:12px;margin-left:6px}
+
+/* vídeos */
+.vids{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);gap:20px;align-items:start}
+.vid.file.v video{aspect-ratio:9/16}
+.vid{position:relative;display:block;border-radius:16px;overflow:hidden;background:#000;text-decoration:none;aspect-ratio:4/5}
+.vid img{width:100%;height:100%;object-fit:cover;filter:brightness(.55);transition:filter .3s}
+a.vid:hover img{filter:brightness(.72)}
+.vid .pl{position:absolute;inset:0;display:grid;gap:10px;align-content:end;justify-items:start;text-align:left;padding:24px}
+.vid .pl span{width:60px;height:60px}
+.vid .pl svg{width:22px;height:22px}
+.vid.soon{cursor:default}
+.vid.file{margin:0;aspect-ratio:auto;display:flex;flex-direction:column;background:var(--panel)}
+.vid.file video{width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.vid.file figcaption{font-family:Lora,serif;font-size:22px;padding:14px 18px}
+
+/* planos */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.plan.main{background:var(--panel);border-color:var(--terra)}
+.plan .k{font-size:13px;color:var(--nude);font-weight:700;min-height:20px}
+.plan h3{font-size:32px;margin:6px 0 10px}
+.plan p{color:#ddd0c8;font-size:15.5px}
+.plan .btn{margin-top:auto;background:transparent;color:var(--ink);border:1px solid var(--nude)}
+.plan.main .btn{background:var(--nude);color:#1a1414}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.occ span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--mute)}
+
+/* contratar */
+.hire{text-align:center;background:var(--panel)}
+.hire img{width:110px;margin:0 auto 16px}
+.hire p{margin-inline:auto}
+.chan{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:22px;font-size:15px}
+.chan a{text-decoration:none;color:var(--mute)}.chan a:hover{color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 55%,transparent)}
+.bar .btn{width:min(100%,460px);font-size:16px}
+footer{padding:20px;text-align:center;font-size:13px;color:var(--mute)}
+
+@media(max-width:760px){
+  .rel,.vids,.plans,.shows{grid-template-columns:minmax(0,1fr)}
+  .top nav{display:none}
+  .vid{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="logo.svg" alt="VS">
+  <nav aria-label="Seções">
+    <a href="#fotos">Fotos</a><a href="#depoimentos" id="navdep">Depoimentos</a><a href="#release">Release</a><a href="#videos">Vídeos</a><a href="#planos">Planos</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <picture>
+    <source media="(max-width:760px)" srcset="hero-m.jpg">
+    <img src="hero.jpg" alt="Vanessa Sollo">
+  </picture>
+  <div class="hin">
+    <h1>Vanessa<br>Sollo</h1>
+    <div class="tag">Pop, axé e grandes vozes femininas, ao vivo.</div>
+    <div class="occ1">Hotéis • Eventos corporativos • Recepções • Festas</div>
+    <div class="hbtn"><a class="btn wa" href="#" target="_blank" rel="noopener">Quero contratar</a></div>
+  </div>
+</section>
+
+<section class="band" id="apresentacao" style="border-top:0;padding-top:8px">
+  <div class="wrap">
+    <div class="lbl">Vídeo de apresentação</div>
+    <h2>Veja a Vanessa ao vivo</h2>
+    <video class="pres" id="presvid" src="apresentacao.mp4" poster="pres-poster.jpg" controls playsinline preload="none"></video>
+  </div>
+</section>
+
+<section class="band" id="fotos">
+  <div class="wrap">
+    <div class="lbl">Fotos de trabalho</div>
+    <h2>No palco</h2>
+    <div class="gal" id="gal"></div>
+    <div class="galnav"><button type="button" id="prev" aria-label="Foto anterior">‹</button><button type="button" id="next" aria-label="Próxima foto">›</button></div>
+  </div>
+</section>
+
+<section class="band" id="depoimentos" hidden>
+  <div class="wrap">
+    <div class="lbl">Depoimentos</div>
+    <h2>Quem já contratou</h2>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section class="band" id="release">
+  <div class="wrap">
+    <div class="lbl">Release</div>
+    <div class="rel">
+      <div>
+        <h2>Uma vida inteira no palco</h2>
+        <p>Cantora florianopolitana, Vanessa Sollo começou sua trajetória musical aos sete anos, cantando em corais renomados. De lá para cá, acumulou experiência em apresentações de voz e violão, bandas e projetos diversos.</p>
+        <p>Hoje, consolida seu trabalho como frontwoman do projeto Vanessa Sollo, com um repertório que passeia pelo pop nacional e internacional e pelo axé, com destaque para as grandes vozes femininas que marcaram gerações.</p>
+        <p>Multi-instrumentista, domina violão, ukulele e piano. No palco, entrega performances de alto nível, com carisma, energia e uma banda de excelência.</p>
+      </div>
+      <div>
+        <img src="profissional.jpg" alt="Retrato de Vanessa Sollo" style="border-radius:16px;aspect-ratio:4/5;object-position:50% 20%;object-fit:cover;width:100%;margin-bottom:18px">
+        <div class="facts">
+          <div><b>7 anos</b><span>idade em que começou a cantar, em corais</span></div>
+          <div><b>3</b><span>instrumentos além da voz: violão, ukulele e piano</span></div>
+          <div><b>Pop &amp; axé</b><span>nacional e internacional, dos anos 70 até hoje</span></div>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:48px">Shows especiais</h3>
+    <div class="shows" id="shows"></div>
+    <h3 style="margin-top:44px">Por onde ela passou</h3>
+    <ul class="stages" id="stages"></ul>
+  </div>
+</section>
+
+<section class="band" id="videos">
+  <div class="wrap">
+    <div class="lbl">Vídeos do show</div>
+    <h2>Veja os especiais ao vivo</h2>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<section class="band" id="planos">
+  <div class="wrap">
+    <div class="lbl">Planos</div>
+    <h2>Um show para cada evento</h2>
+    <div class="plans" id="plans"></div>
+    <div class="occ"><span>Hotéis e resorts</span><span>Eventos corporativos</span><span>Recepções</span><span>Casamentos</span><span>Cerimônias</span><span>Bailes</span><span>Bares e restaurantes</span><span>Festivais</span><span>Show de bar: cerca de 2 horas</span></div>
+  </div>
+</section>
+
+<section class="band hire" id="contratar">
+  <div class="wrap">
+    <img src="logo.svg" alt="VS Vanessa Sollo">
+    <h2>Vamos levar esse show até você?</h2>
+    <p class="mute">Conte a data, o local e o tipo de evento. Respondemos com a proposta.</p>
+    <a class="btn wa" href="#" target="_blank" rel="noopener">Quero contratar</a>
+    <div class="chan">
+      <a class="wa" href="#" target="_blank" rel="noopener">WhatsApp (48) 98823-8021 · Vitor</a>
+      <a href="mailto:vanessadcantora@gmail.com">vanessadcantora@gmail.com</a>
+      <a href="https://instagram.com/vanessa.sollo" target="_blank" rel="noopener">Instagram @vanessa.sollo</a>
+    </div>
+  </div>
+</section>
+<footer>Vanessa Sollo · Florianópolis, SC</footer>
+
+<div class="bar"><a class="btn wa" href="#" target="_blank" rel="noopener">Desejo contratar</a></div>
+
+<script>
+{
+/* ====== EDITE AQUI ====== */
+const WHATS="5548988238021";
+const MSG="Olá, Vitor! Vi a página da Vanessa Sollo e tenho interesse em contratar um show.";
+const PHOTOS=[["palco-amarelo.jpg","Vanessa cantando no palco","w"],["sorriso.jpg","Vanessa sorrindo no palco"],["banda.jpg","Vanessa Sollo e banda","w"],["amarelo-sorriso.jpg","Vanessa no palco do Mercado Público","w"],["aberto.jpg","Show ao ar livre","w"]];
+/* Depoimentos: a seção aparece sozinha quando houver ao menos um. Formato: ["texto", "Nome · Empresa/Evento"] */
+const QUOTES=[];
+const SHOWS=[
+ ["Pop de Todos os Tempos","Uma viagem pelas décadas de 70, 80, 90 e 2000 com o melhor do pop nacional e internacional: Gloria Gaynor, Whitney Houston, Madonna, Britney Spears, Beyoncé, Sabrina Carpenter, Ariana Grande, Iza e outros."],
+ ["Divas do Pop","Celebra algumas das maiores vozes femininas da música mundial, de Gloria Gaynor e Cyndi Lauper a Beyoncé, Ariana Grande e Iza, dos anos 70 até hoje."],
+ ["ABBA &amp; Flashbacks","Homenagem a uma das bandas mais icônicas do mundo, com Dancing Queen, Mamma Mia, Super Trouper e outros clássicos, além de grandes flashbacks como Bee Gees, Tina Turner e Madonna. Vanessa e sua banda já integraram o ABBA Floripa como banda de apoio."],
+ ["Axé Folia","Os grandes sucessos do axé dos anos 90 e 2000, com banda ao vivo, muita interação e o clima dos grandes carnavais, para públicos de todas as idades."]
+];
+/* Vídeos: deixe url vazio ("") para mostrar "em breve" */
+const VIDEOS=[
+ ["ABBA & Flashbacks","abba-v.mp4","abba-v-poster.jpg","v"],
+ ["Axé Folia","axe.mp4","axe-poster.jpg"]
+];
+const PLANS=[
+ ["","Duo","Voz e violão. Intimista e delicado, ideal para cerimônias e ambientes menores."],
+ ["","Trio","Voz, harmonia (violão, guitarra ou teclado) e bateria reduzida. Presença de banda com volume sob medida, ideal para recepções e eventos corporativos.",1],
+ ["","Banda completa","Energia total para festas, bailes, festivais e os shows especiais."]
+];
+const STAGES=[["Boteco Cascaes","Mercado Público"],["Boteco Zé Mané"],["Delfino 146"],["Secreto Listening Bar"],["Shopping Via Catarina"],["Célula Showcase"],["ABBA Floripa","banda de apoio"],["Jurerê Open","com outras bandas"],["Estimada Bar","com outras bandas"]];
+/* ======================== */
+
+const $=id=>document.getElementById(id);
+const play='<span><svg viewBox="0 0 24 24" fill="#1a1414"><path d="M6 4l15 8-15 8z"/></svg></span>';
+const wa=m=>`https://wa.me/${WHATS}?text=${encodeURIComponent(m)}`;
+
+$('gal').innerHTML=PHOTOS.map(([s,a,w])=>`<figure class="${w||''}"><img src="${s}" alt="${a}" loading="lazy"></figure>`).join('');
+const g=$('gal');
+$('prev').onclick=()=>g.scrollBy({left:-g.clientWidth*.8,behavior:'smooth'});
+$('next').onclick=()=>g.scrollBy({left:g.clientWidth*.8,behavior:'smooth'});
+g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+
+if(QUOTES.length){$('depoimentos').hidden=false;$('quotes').innerHTML=QUOTES.map(([t,c])=>`<blockquote class="q"><p>“${t}”</p><cite>${c}</cite></blockquote>`).join('')}
+else $('navdep').remove();
+
+$('shows').innerHTML=SHOWS.map(([n,d])=>`<div class="show"><h3>${n}</h3><p>${d}</p></div>`).join('');
+$('stages').innerHTML=STAGES.map(([a,b])=>`<li>${a}${b?`<em>${b}</em>`:''}</li>`).join('');
+
+$('vids').innerHTML=VIDEOS.map(([n,u,img,o])=>/\.mp4$/.test(u)
+ ?`<figure class="vid file ${o||''}"><video src="${u}" poster="${img}" controls playsinline preload="none"></video><figcaption>${n}</figcaption></figure>`
+ :u?`<a class="vid" href="${u}" target="_blank" rel="noopener"><img src="${img}" alt=""><div class="pl">${play}<b>${n}</b><small>Assistir ao vídeo</small></div></a>`
+ :`<div class="vid soon"><img src="${img}" alt=""><div class="pl"><b>${n}</b><small>Vídeo em breve</small></div></div>`).join('');
+
+$('plans').innerHTML=PLANS.map(([k,n,d,m])=>`<div class="plan${m?' main':''}"><div class="k">${k}</div><h3>${n}</h3><p>${d}</p><a class="btn" href="${wa(`Olá, Vitor! Tenho interesse no formato ${n} da Vanessa Sollo.`)}" target="_blank" rel="noopener">Quero este</a></div>`).join('');
+
+document.querySelectorAll('a.wa').forEach(a=>a.href=wa(MSG));
+}
+</script>
+</body>
+</html>
